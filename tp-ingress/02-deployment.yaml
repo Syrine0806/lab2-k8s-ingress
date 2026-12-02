@@ -1,0 +1,80 @@
+# 02-deployment.yaml — Application echo-server + readinessProbe
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: echo-server
+  namespace: tp-ingress
+  labels:
+    app: echo-server
+    app.kubernetes.io/name: echo-server
+    app.kubernetes.io/part-of: tp-ingress
+spec:
+  replicas: 2
+  revisionHistoryLimit: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0        # jamais moins de 2 pods prêts pendant une mise à jour
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app: echo-server
+  template:
+    metadata:
+      labels:
+        app: echo-server
+        app.kubernetes.io/name: echo-server
+        app.kubernetes.io/part-of: tp-ingress
+    spec:
+      automountServiceAccountToken: false   # l'appli n'appelle pas l'API Kubernetes
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: echo
+          # k8s.gcr.io/echoserver:1.10 (énoncé) : registre gelé et image amd64 uniquement.
+          # Remplacée par une image echo multi-arch (amd64/arm64), version figée.
+          image: mendhak/http-https-echo:39
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: HTTP_PORT
+              value: "8080"
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          startupProbe:              # laisse jusqu'à 60 s au démarrage avant les autres sondes
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 2
+            timeoutSeconds: 3
+            failureThreshold: 30
+          readinessProbe:            # ← clé : le pod ne reçoit du trafic qu'une fois prêt
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 2
+            timeoutSeconds: 3        # défaut = 1 s : trop court sur un nœud chargé
+            failureThreshold: 3
+          livenessProbe:             # redémarre le conteneur s'il est bloqué
+            httpGet:                 # (plus tolérante que la readiness : on isole
+              path: /healthz         #  d'abord, on ne redémarre qu'en dernier recours)
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]

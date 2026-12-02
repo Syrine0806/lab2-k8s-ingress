@@ -1,0 +1,10 @@
+# 01-namespace.yaml — Isolation du TP dans un namespace dédié
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: tp-ingress
+  labels:
+    app.kubernetes.io/part-of: tp-ingress
+    # Pod Security Admission : refuse tout pod non conforme au profil "restricted"
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: latest

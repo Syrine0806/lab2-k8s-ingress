@@ -1,0 +1,24 @@
+# 04-ingress.yaml — Règle Ingress NGINX : echo.lab.local → echo-svc:80
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: echo-ingress
+  namespace: tp-ingress
+  labels:
+    app.kubernetes.io/name: echo-server
+    app.kubernetes.io/part-of: tp-ingress
+  # Pas d'annotation rewrite-target : avec "path: /" elle est inutile et, sans
+  # groupe de capture, elle réécrirait TOUTE URL en "/" (ex. /api/test → /).
+spec:
+  ingressClassName: nginx    # important : désigne le contrôleur ingress-nginx
+  rules:
+    - host: echo.lab.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: echo-svc
+                port:
+                  name: http

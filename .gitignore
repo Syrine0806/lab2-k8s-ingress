@@ -1,0 +1,4 @@
+# Fichiers de travail locaux (kubeconfig, profils Chrome, venv, HTML intermédiaires)
+.work/
+.DS_Store
+*.kubeconfig
