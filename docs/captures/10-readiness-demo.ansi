@@ -1,0 +1,16 @@
+[1;32msyrine@macbook[0m:[1;34m~/Lab2/tp-ingress[0m$ kubectl -n tp-ingress patch deploy echo-server --type=json -p='[{"op":"replace","path":"/spec/template/spec/containers/0/readinessProbe/httpGet/port","value":9999}]'
+deployment.apps/echo-server patched
+[1;32msyrine@macbook[0m:[1;34m~/Lab2/tp-ingress[0m$ sleep 25; kubectl -n tp-ingress get pods
+NAME                           READY   STATUS    RESTARTS   AGE
+echo-server-59c5ccc644-xrqbp   0/1     Running   0          26s
+echo-server-76744666d5-28dfr   1/1     Running   0          94s
+echo-server-76744666d5-c566n   1/1     Running   0          94s
+[1;32msyrine@macbook[0m:[1;34m~/Lab2/tp-ingress[0m$ kubectl -n tp-ingress get endpointslices -o jsonpath='{range .items[*].endpoints[*]}{.targetRef.name}{"  ready="}{.conditions.ready}{"\n"}{end}'
+echo-server-76744666d5-c566n  ready=true
+echo-server-76744666d5-28dfr  ready=true
+echo-server-59c5ccc644-xrqbp  ready=false
+[1;32msyrine@macbook[0m:[1;34m~/Lab2/tp-ingress[0m$ kubectl -n tp-ingress get events --field-selector reason=Unhealthy -o custom-columns=POD:.involvedObject.name,MESSAGE:.message | tail -2
+POD                            MESSAGE
+echo-server-59c5ccc644-xrqbp   Readiness probe failed: Get "http://10.244.0.8:9999/healthz": dial tcp 10.244.0.8:9999: connect: connection refused
+[1;32msyrine@macbook[0m:[1;34m~/Lab2/tp-ingress[0m$ for i in $(seq 1 4); do curl -s -o /dev/null -w '%{http_code} ' -H 'Host: echo.lab.local' http://127.0.0.1:8088/; done; echo
+200 200 200 200 

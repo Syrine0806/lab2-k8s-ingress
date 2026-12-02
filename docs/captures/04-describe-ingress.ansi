@@ -1,0 +1,18 @@
+[1;32msyrine@macbook[0m:[1;34m~/Lab2/tp-ingress[0m$ kubectl -n tp-ingress describe ingress echo-ingress
+Name:             echo-ingress
+Labels:           app.kubernetes.io/name=echo-server
+                  app.kubernetes.io/part-of=tp-ingress
+Namespace:        tp-ingress
+Address:          192.168.49.2
+Ingress Class:    nginx
+Default backend:  <default>
+Rules:
+  Host            Path  Backends
+  ----            ----  --------
+  echo.lab.local  
+                  /   echo-svc:http (10.244.0.6:8080,10.244.0.7:8080)
+Annotations:      <none>
+Events:
+  Type    Reason  Age                From                      Message
+  ----    ------  ----               ----                      -------
+  Normal  Sync    26s (x2 over 61s)  nginx-ingress-controller  Scheduled for sync

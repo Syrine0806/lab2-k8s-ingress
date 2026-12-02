@@ -1,0 +1,8 @@
+[1;32msyrine@macbook[0m:[1;34m~/Lab2/tp-ingress[0m$ minikube ip
+192.168.49.2
+[1;32msyrine@macbook[0m:[1;34m~/Lab2/tp-ingress[0m$ minikube ssh "curl -s -H 'Host: echo.lab.local' http://192.168.49.2/depuis-le-noeud" | jq '{hostname, path, pod: .os.hostname}'
+{
+  "hostname": "echo.lab.local",
+  "path": "/depuis-le-noeud",
+  "pod": "echo-server-76744666d5-28dfr"
+}

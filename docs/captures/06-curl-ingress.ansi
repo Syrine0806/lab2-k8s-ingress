@@ -1,0 +1,16 @@
+[1;32msyrine@macbook[0m:[1;34m~/Lab2/tp-ingress[0m$ curl -s --resolve echo.lab.local:8088:127.0.0.1 'http://echo.lab.local:8088/api/test?tp=ingress' -H 'X-Etudiante: Syrine-Guesmi' | jq '{path, method, query, hostname, headers: {host: .headers.host, "x-etudiante": .headers["x-etudiante"], "x-forwarded-for": .headers["x-forwarded-for"], "x-request-id": .headers["x-request-id"]}, pod: .os.hostname}'
+{
+  "path": "/api/test",
+  "method": "GET",
+  "query": {
+    "tp": "ingress"
+  },
+  "hostname": "echo.lab.local",
+  "headers": {
+    "host": "echo.lab.local:8088",
+    "x-etudiante": "Syrine-Guesmi",
+    "x-forwarded-for": "127.0.0.1",
+    "x-request-id": "c8a4897f45e26291ca7c7ef02d34da25"
+  },
+  "pod": "echo-server-76744666d5-28dfr"
+}

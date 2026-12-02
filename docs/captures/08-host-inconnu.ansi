@@ -1,0 +1,4 @@
+[1;32msyrine@macbook[0m:[1;34m~/Lab2/tp-ingress[0m$ curl -s -o /dev/null -w 'Host: echo.lab.local  -> HTTP %{http_code}\n' -H 'Host: echo.lab.local' http://127.0.0.1:8088/
+Host: echo.lab.local  -> HTTP 200
+[1;32msyrine@macbook[0m:[1;34m~/Lab2/tp-ingress[0m$ curl -s -o /dev/null -w 'Host: autre.lab.local -> HTTP %{http_code}\n' -H 'Host: autre.lab.local' http://127.0.0.1:8088/
+Host: autre.lab.local -> HTTP 404

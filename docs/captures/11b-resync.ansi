@@ -1,0 +1,2 @@
+[1;32msyrine@macbook[0m:[1;34m~/Lab2/tp-ingress[0m$ kubectl apply -f 02-deployment.yaml
+deployment.apps/echo-server unchanged

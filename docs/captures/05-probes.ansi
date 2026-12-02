@@ -1,0 +1,21 @@
+[1;32msyrine@macbook[0m:[1;34m~/Lab2/tp-ingress[0m$ kubectl -n tp-ingress describe pod -l app=echo-server | grep -E '^Name:|Startup|Readiness|Liveness|^  Ready|Limits|Requests|cpu:|memory:'
+Name:             echo-server-76744666d5-28dfr
+    Limits:
+      memory:  128Mi
+    Requests:
+      cpu:      50m
+      memory:   64Mi
+    Liveness:   http-get http://:http/healthz delay=0s timeout=5s period=10s successThreshold=1 failureThreshold=6
+    Readiness:  http-get http://:http/healthz delay=3s timeout=3s period=2s successThreshold=1 failureThreshold=3
+    Startup:    http-get http://:http/healthz delay=0s timeout=3s period=2s successThreshold=1 failureThreshold=30
+  Ready                       True 
+Name:             echo-server-76744666d5-c566n
+    Limits:
+      memory:  128Mi
+    Requests:
+      cpu:      50m
+      memory:   64Mi
+    Liveness:   http-get http://:http/healthz delay=0s timeout=5s period=10s successThreshold=1 failureThreshold=6
+    Readiness:  http-get http://:http/healthz delay=3s timeout=3s period=2s successThreshold=1 failureThreshold=3
+    Startup:    http-get http://:http/healthz delay=0s timeout=3s period=2s successThreshold=1 failureThreshold=30
+  Ready                       True 

@@ -1,0 +1,35 @@
+[1;32msyrine@macbook[0m:[1;34m~/Lab2/tp-ingress[0m$ ./05-check.sh; echo "code retour : $?"
+
+[1m0. Cluster (minikube) :[0m
+   [32m✔ OK[0m   API server joignable
+
+[1m1. Namespace :[0m
+   [31m✘ KO[0m   namespace tp-ingress absent
+   [33m➜[0m kubectl apply -f 01-namespace.yaml
+
+[1m2. Pods :[0m
+   [31m✘ KO[0m   0/? pods Ready
+   [33m➜[0m kubectl -n tp-ingress describe pods -l app=echo-server   |   kubectl -n tp-ingress logs -l app=echo-server
+
+[1m3. Service :[0m
+   [31m✘ KO[0m   service echo-svc absent
+   [33m➜[0m kubectl apply -f 03-service.yaml
+
+[1m4. Ingress :[0m
+   [31m✘ KO[0m   ingress echo-ingress absent
+   [33m➜[0m kubectl apply -f 04-ingress.yaml
+   [32m✔ OK[0m   contrôleur ingress-nginx installé
+
+[1m5. Adresse Ingress :[0m
+   [31m✘ KO[0m   pas encore d'adresse
+   [33m➜[0m patienter ~30 s / lancer « minikube tunnel »
+
+[1m6. Test DNS local :[0m
+   [31m✘ KO[0m   echo.lab.local non résolu
+   [33m➜[0m Ajoutez « <IP> echo.lab.local » dans /etc/hosts
+
+[1m7. Test HTTP de bout en bout :[0m
+   [31m✘ KO[0m   test HTTP ignoré (DNS non résolu)
+
+[1m[31m7 contrôle(s) en échec → voir les lignes rouges ci-dessus[0m
+code retour : 1

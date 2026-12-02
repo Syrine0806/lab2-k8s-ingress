@@ -1,0 +1,16 @@
+[1;32msyrine@macbook[0m:[1;34m~/Lab2/tp-ingress[0m$ kubectl -n tp-ingress get deploy,pods -o wide
+NAME                          READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                       SELECTOR
+deployment.apps/echo-server   2/2     2            2           46s   echo         mendhak/http-https-echo:39   app=echo-server
+
+NAME                               READY   STATUS    RESTARTS   AGE   IP           NODE       NOMINATED NODE   READINESS GATES
+pod/echo-server-76744666d5-28dfr   1/1     Running   0          46s   10.244.0.7   minikube   <none>           <none>
+pod/echo-server-76744666d5-c566n   1/1     Running   0          46s   10.244.0.6   minikube   <none>           <none>
+[1;32msyrine@macbook[0m:[1;34m~/Lab2/tp-ingress[0m$ kubectl -n tp-ingress get svc echo-svc
+NAME       TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE
+echo-svc   ClusterIP   10.98.98.245   <none>        80/TCP    46s
+[1;32msyrine@macbook[0m:[1;34m~/Lab2/tp-ingress[0m$ kubectl -n tp-ingress get endpointslices
+NAME             ADDRESSTYPE   PORTS   ENDPOINTS               AGE
+echo-svc-r97gq   IPv4          8080    10.244.0.6,10.244.0.7   46s
+[1;32msyrine@macbook[0m:[1;34m~/Lab2/tp-ingress[0m$ kubectl -n tp-ingress get ingress echo-ingress
+NAME           CLASS   HOSTS            ADDRESS        PORTS   AGE
+echo-ingress   nginx   echo.lab.local   192.168.49.2   80      46s

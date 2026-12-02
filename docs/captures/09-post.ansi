@@ -1,0 +1,10 @@
+[1;32msyrine@macbook[0m:[1;34m~/Lab2/tp-ingress[0m$ curl -s --resolve echo.lab.local:8088:127.0.0.1 -X POST -H 'Content-Type: application/json' -d '{"etudiante":"Syrine Guesmi","tp":"Lab 2 P2"}' http://echo.lab.local:8088/formulaire | jq '{method, path, body: (.body|fromjson? // .body), pod: .os.hostname}'
+{
+  "method": "POST",
+  "path": "/formulaire",
+  "body": {
+    "etudiante": "Syrine Guesmi",
+    "tp": "Lab 2 P2"
+  },
+  "pod": "echo-server-76744666d5-c566n"
+}

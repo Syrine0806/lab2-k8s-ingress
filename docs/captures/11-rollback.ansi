@@ -1,0 +1,10 @@
+[1;32msyrine@macbook[0m:[1;34m~/Lab2/tp-ingress[0m$ kubectl -n tp-ingress rollout undo deployment/echo-server
+Warning: resource deployments/echo-server was previously managed with 'kubectl apply'. Rolling back will not update the kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl apply' operations. Consider using 'kubectl apply' with your previous configuration file instead.
+deployment.apps/echo-server rolled back
+[1;32msyrine@macbook[0m:[1;34m~/Lab2/tp-ingress[0m$ kubectl -n tp-ingress rollout status deployment/echo-server --timeout=120s
+deployment "echo-server" successfully rolled out
+[1;32msyrine@macbook[0m:[1;34m~/Lab2/tp-ingress[0m$ kubectl -n tp-ingress get pods
+NAME                           READY   STATUS      RESTARTS   AGE
+echo-server-59c5ccc644-xrqbp   0/1     Completed   0          26s
+echo-server-76744666d5-28dfr   1/1     Running     0          94s
+echo-server-76744666d5-c566n   1/1     Running     0          94s

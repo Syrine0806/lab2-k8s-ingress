@@ -1,0 +1,8 @@
+[1;32msyrine@macbook[0m:[1;34m~/Lab2/tp-ingress[0m$ kubectl -n tp-ingress logs -l app=echo-server --prefix --tail=-1 | grep -E '"(GET /api|POST /formulaire|GET /depuis-le-noeud)'
+[pod/echo-server-76744666d5-28dfr/echo] 127.0.0.1 - - [02/Dec/2026:23:09:13 +0000] "GET /api/test?tp=ingress HTTP/1.1" 200 786 "-" "curl/8.7.1"
+[pod/echo-server-76744666d5-28dfr/echo] 192.168.49.2 - - [02/Dec/2026:23:09:53 +0000] "GET /depuis-le-noeud HTTP/1.1" 200 737 "-" "curl/7.88.1"
+[pod/echo-server-76744666d5-c566n/echo] 127.0.0.1 - - [02/Dec/2026:23:09:13 +0000] "POST /formulaire HTTP/1.1" 200 923 "-" "curl/8.7.1"
+[1;32msyrine@macbook[0m:[1;34m~/Lab2/tp-ingress[0m$ kubectl -n tp-ingress logs -l app=echo-server --prefix --tail=-1 | grep '"GET /healthz HTTP.*kube-probe' | tail -3
+[pod/echo-server-76744666d5-c566n/echo] ::ffff:10.244.0.1 - - [02/Dec/2026:23:09:49 +0000] "GET /healthz HTTP/1.1" 200 435 "-" "kube-probe/1.37"
+[pod/echo-server-76744666d5-c566n/echo] ::ffff:10.244.0.1 - - [02/Dec/2026:23:09:51 +0000] "GET /healthz HTTP/1.1" 200 435 "-" "kube-probe/1.37"
+[pod/echo-server-76744666d5-c566n/echo] ::ffff:10.244.0.1 - - [02/Dec/2026:23:09:51 +0000] "GET /healthz HTTP/1.1" 200 435 "-" "kube-probe/1.37"

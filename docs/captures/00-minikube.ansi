@@ -1,0 +1,24 @@
+[1;32msyrine@macbook[0m:[1;34m~/Lab2/tp-ingress[0m$ minikube version --short
+v1.39.0
+[1;32msyrine@macbook[0m:[1;34m~/Lab2/tp-ingress[0m$ minikube status
+minikube
+type: Control Plane
+host: Running
+kubelet: Running
+apiserver: Running
+kubeconfig: Configured
+
+[1;32msyrine@macbook[0m:[1;34m~/Lab2/tp-ingress[0m$ kubectl config current-context
+minikube
+[1;32msyrine@macbook[0m:[1;34m~/Lab2/tp-ingress[0m$ kubectl get nodes -o wide
+NAME       STATUS   ROLES           AGE     VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION             CONTAINER-RUNTIME
+minikube   Ready    control-plane   3h31m   v1.37.0   192.168.49.2   <none>        Debian GNU/Linux 12 (bookworm)   6.8.0-64-generic (arm64)   containerd://2.3.4
+[1;32msyrine@macbook[0m:[1;34m~/Lab2/tp-ingress[0m$ minikube addons list | grep -E 'ADDON NAME|ingress'
+│         ADDON NAME          │ PROFILE  │   STATUS   │               MAINTAINER               │
+│ [32mingress[0m                     │ [32mminikube[0m │ [32menabled ✅[0m │ [32mKubernetes[0m                             │
+│ ingress-dns                 │ minikube │ disabled   │ minikube                               │
+[1;32msyrine@macbook[0m:[1;34m~/Lab2/tp-ingress[0m$ kubectl -n ingress-nginx get pods
+NAME                                       READY   STATUS      RESTARTS       AGE
+ingress-nginx-admission-create-27p48       0/1     Completed   0              3h30m
+ingress-nginx-admission-patch-8422p        0/1     Completed   0              3h30m
+ingress-nginx-controller-d7cd8c989-q8jb6   1/1     Running     11 (12s ago)   3h30m

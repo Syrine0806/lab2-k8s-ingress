@@ -1,0 +1,39 @@
+[1;32msyrine@macbook[0m:[1;34m~/Lab2/tp-ingress[0m$ ./05-check.sh; echo "code retour : $?"
+
+[1m0. Cluster (minikube) :[0m
+   [32m✔ OK[0m   API server joignable
+
+[1m1. Namespace :[0m
+NAME         STATUS   AGE
+tp-ingress   Active   102s
+   [32m✔ OK[0m   namespace tp-ingress présent
+
+[1m2. Pods :[0m
+NAME                           READY   STATUS    RESTARTS   AGE    IP           NODE       NOMINATED NODE   READINESS GATES
+echo-server-76744666d5-28dfr   1/1     Running   0          102s   10.244.0.7   minikube   <none>           <none>
+echo-server-76744666d5-c566n   1/1     Running   0          102s   10.244.0.6   minikube   <none>           <none>
+   [32m✔ OK[0m   2/2 pods Ready (readinessProbe OK)
+
+[1m3. Service :[0m
+NAME       TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE
+echo-svc   ClusterIP   10.98.98.245   <none>        80/TCP    102s
+   [32m✔ OK[0m   service echo-svc → endpoints prêts : 10.244.0.6 10.244.0.7 
+
+[1m4. Ingress :[0m
+NAME           CLASS   HOSTS            ADDRESS        PORTS   AGE
+echo-ingress   nginx   echo.lab.local   192.168.49.2   80      102s
+   [32m✔ OK[0m   règle pour echo.lab.local
+   [32m✔ OK[0m   contrôleur ingress-nginx installé
+
+[1m5. Adresse Ingress :[0m
+   [32m✔ OK[0m   ADDRESS = 192.168.49.2
+
+[1m6. Test DNS local :[0m
+   [31m✘ KO[0m   echo.lab.local non résolu
+   [33m➜[0m Ajoutez « <IP> echo.lab.local » dans /etc/hosts
+
+[1m7. Test HTTP de bout en bout :[0m
+   [31m✘ KO[0m   test HTTP ignoré (DNS non résolu)
+
+[1m[31m2 contrôle(s) en échec → voir les lignes rouges ci-dessus[0m
+code retour : 1

@@ -1,0 +1,9 @@
+[1;32msyrine@macbook[0m:[1;34m~/Lab2/tp-ingress[0m$ kubectl apply -f 01-namespace.yaml -f 02-deployment.yaml -f 03-service.yaml -f 04-ingress.yaml
+namespace/tp-ingress created
+deployment.apps/echo-server created
+service/echo-svc created
+ingress.networking.k8s.io/echo-ingress created
+[1;32msyrine@macbook[0m:[1;34m~/Lab2/tp-ingress[0m$ kubectl -n tp-ingress rollout status deployment/echo-server --timeout=180s
+Waiting for deployment "echo-server" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "echo-server" rollout to finish: 1 of 2 updated replicas are available...
+deployment "echo-server" successfully rolled out
